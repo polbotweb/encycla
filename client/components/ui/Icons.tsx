@@ -60,13 +60,6 @@ export const SoundOffIcon = (props: IconProps) => (
   </Base>
 );
 
-export const ClockIcon = (props: IconProps) => (
-  <Base {...props}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  </Base>
-);
-
 export const VoiceOnIcon = (props: IconProps) => (
   <Base {...props}>
     <path d="M9 4a4 4 0 110 8 4 4 0 010-8z" />

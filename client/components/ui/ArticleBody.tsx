@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { contentAttributes } from '../../i18n';
 
-export const MAX_ARTICLE_CHARS = 5000;
+const MAX_ARTICLE_CHARS = 5000;
 
 /** Plain-text article: React escapes everything, there is no HTML path. */
 export const ArticleBody = forwardRef<
