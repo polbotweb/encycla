@@ -64,7 +64,7 @@ Full guides (each mode has its own file). French by default, English alongside.
 | Changelog                                                       | [CHANGELOG.md](CHANGELOG.md)                               | [CHANGELOG.en.md](CHANGELOG.en.md)                         |
 | `docs/` index                                                   | [docs/README.md](docs/README.md)                           | [docs/README.en.md](docs/README.en.md)                     |
 
-Technical references: [specification](docs/SPECIFICATION.md), [protocol](docs/PROTOCOL.md), [data model](docs/DATA-MODEL.md), [TikTok](docs/TIKTOK.md), [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [UI/UX](docs/UI-UX.md), [ADR](docs/ADR.md), [125 decisions](docs/DECISIONS.md), [licences](docs/LICENSES.md).
+Technical references: [specification](docs/SPECIFICATION.md), [protocol](docs/PROTOCOL.md), [data model](docs/DATA-MODEL.md), [TikTok](docs/TIKTOK.md), [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [UI/UX](docs/UI-UX.md), [ADR](docs/ADR.md), [126 decisions](docs/DECISIONS.md), [licences](docs/LICENSES.md).
 
 ---
 

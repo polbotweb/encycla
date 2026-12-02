@@ -36,28 +36,13 @@ Règles :
 
 ## 3. Outils et commandes
 
-```json
-{
-  "scripts": {
-    "lint": "eslint .",
-    "typecheck": "tsc -b --pretty false",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:e2e": "playwright test",
-    "test:load": "tsx scripts/load-test.ts",
-    "data:validate": "tsx scripts/validate-questions.ts",
-    "db:migrate": "tsx server/db/migrate.ts"
-  }
-}
-```
+Les commandes sont celles de `package.json` : `pnpm lint`, `pnpm typecheck`, `pnpm test` / `test:coverage` (Vitest, y compris les tests d'intégration Socket.io), `pnpm test:e2e`, `pnpm test:load`, `pnpm data:validate`.
 
 - Node 22.
 - TypeScript strict.
 - Vitest avec `environment: 'node'` pour le serveur, `jsdom` pour les composants client.
 - Playwright avec Chromium ; Firefox/WebKit en CI nocturne.
-- `@testing-library/react` et `@testing-library/user-event`.
+- `@testing-library/react`.
 - `axe-core` via `@axe-core/playwright`.
 - Pas de snapshot massif ; snapshots ciblés sur les vues critiques.
 
@@ -480,7 +465,7 @@ La charge n'est pas un critère de release v1, mais un test de non-régression n
 ## 11. Tests de sécurité
 
 - `pnpm audit` et Gitleaks en CI.
-- Scan du bundle pour `GEMINI`, `AIza`, `ADMIN_TOKEN`.
+- Aucun secret dans le client : pas de variable `VITE_` secrète, `vite.config.ts` ne définit aucune clé.
 - Injection HTML dans pseudo et article : rendu texte.
 - `javascript:` dans une URL d'image : rejet.
 - IDOR : token d'une room sur une autre.
@@ -555,11 +540,11 @@ Pipeline sur chaque PR :
 3. `pnpm run typecheck`
 4. `pnpm run data:validate`
 5. `pnpm run test:coverage`
-6. `pnpm run test:integration`
-7. `pnpm run build`
-8. `pnpm run test:e2e` (Chromium)
-9. Gitleaks
-10. `pnpm audit --prod`
+6. `pnpm run build`
+7. `pnpm run test:e2e` (Chromium, mobiles, TikTok simulé)
+8. Gitleaks
+9. `pnpm audit --prod`
+10. `pnpm run check:no-tiktok` et `pnpm run docs:links` (job `verify`).
 
 Nightly :
 

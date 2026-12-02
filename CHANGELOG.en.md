@@ -2,10 +2,11 @@
 
 [Français](CHANGELOG.md)
 
-The package stays at `0.0.0`: this log follows the decisions ([DECISIONS.md](docs/DECISIONS.md), D-01 to D-125) and commits on `main`, not a semantic-versioning scheme.
+The package stays at `0.0.0`: this log follows the decisions ([DECISIONS.md](docs/DECISIONS.md), D-01 to D-126) and commits on `main`, not a semantic-versioning scheme.
 
 ## 2026-12-02
 
+- **Leftover cleanup** (D-126): removed `GEMINI_API_KEY`, the prototype question extractor and archive, the `questions_pending` table, and unused dependencies or symbols.
 - **TikTok Live from a phone** (D-125): single page `/?mode=mobile-live`, protected by `ADMIN_TOKEN`, hideable touch controls, screen wake lock, 9:16 frame, fr/en/ar and RTL, Pixel 7 and iPhone 14 e2e tests.
 - **Audit fixes**: `pnpm.overrides` for `engine.io` 6.6.13, `socket.io-adapter` 2.5.9 and `ws` 8.23.1 (GHSA-v775-f652-7rv6, GHSA-37g9-w4hg-h9qr); `cross-spawn` 7.1.2 in dev.
 - **Documentation**: per-mode guides (`docs/fr/`, `docs/en/`), README as a hub, `CONTRIBUTING.md`, this log, relative-link checks (`pnpm docs:links`).

@@ -2,10 +2,11 @@
 
 [English](CHANGELOG.en.md)
 
-Le paquet reste en `0.0.0` : ce journal suit les décisions ([DECISIONS.md](docs/DECISIONS.md), D-01 à D-125) et les commits sur `main`, pas un schéma de versions sémantiques.
+Le paquet reste en `0.0.0` : ce journal suit les décisions ([DECISIONS.md](docs/DECISIONS.md), D-01 à D-126) et les commits sur `main`, pas un schéma de versions sémantiques.
 
 ## 2026-12-02
 
+- **Nettoyage des reliquats** (D-126) : suppression de `GEMINI_API_KEY`, de l'extracteur et de l'archive de questions du prototype, de la table `questions_pending`, et de dépendances ou symboles inutilisés.
 - **Live TikTok depuis un téléphone** (D-125) : page unique `/?mode=mobile-live`, protégée par `ADMIN_TOKEN`, commandes tactiles masquables, verrouillage d’écran, composition 9:16, fr/en/ar et RTL, tests e2e Pixel 7 et iPhone 14.
 - **Correctifs d’audit** : `pnpm.overrides` pour `engine.io` 6.6.13, `socket.io-adapter` 2.5.9 et `ws` 8.23.1 (GHSA-v775-f652-7rv6, GHSA-37g9-w4hg-h9qr) ; `cross-spawn` 7.1.2 en dev.
 - **Documentation** : guides séparés par mode (`docs/fr/`, `docs/en/`), README devenu sommaire, `CONTRIBUTING.md`, ce journal, vérification des liens (`pnpm docs:links`).

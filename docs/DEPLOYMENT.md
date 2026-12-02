@@ -55,39 +55,7 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
 
 ## 3. Scripts attendus
 
-`package.json` doit exposer :
-
-```json
-{
-  "scripts": {
-    "dev": "concurrently -k -n client,server \"vite\" \"tsx watch server/index.ts\"",
-    "dev:server": "tsx watch server/index.ts",
-    "dev:client": "vite",
-    "build": "pnpm run build:client && pnpm run build:server",
-    "build:client": "vite build",
-    "build:server": "node scripts/build-server.mjs",
-    "start": "node dist/server/index.js",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "typecheck": "tsc -b --pretty false",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:e2e": "playwright test",
-    "test:load": "tsx scripts/load-test.ts",
-    "db:migrate": "tsx server/db/migrate.ts",
-    "db:backup": "tsx scripts/db-backup.ts",
-    "db:restore": "tsx scripts/db-restore.ts",
-    "data:validate": "tsx scripts/validate-questions.ts",
-    "data:import": "tsx scripts/import-questions.ts",
-    "data:extract": "tsx scripts/extract-legacy-questions.ts",
-    "content:generate": "tsx scripts/generate-questions.ts"
-  }
-}
-```
-
-`pnpm-lock.yaml` doit être commité. Toute modification ultérieure doit être intentionnelle et revue.
+Les scripts utiles (`dev`, `build`, `start`, `lint`, `typecheck`, `test`, `test:coverage`, `test:e2e`, `test:load`, `db:migrate`, `db:backup`, `db:restore`, `data:validate`, `data:import`, `data:wikipedia`, `docs:links`, `check:no-tiktok`) sont définis dans `package.json`. `pnpm-lock.yaml` doit être commité. Toute modification ultérieure doit être intentionnelle et revue.
 
 ## 4. Développement
 
@@ -184,7 +152,6 @@ Validation **fail-fast** au démarrage (`server/config.ts`, avant d'ouvrir la ba
 - `PUBLIC_ORIGIN` doit correspondre exactement au domaine public, sans slash final.
 - `ADMIN_TOKEN` : `openssl rand -hex 32` (64 caractères).
 - Les IP ne sont jamais persistées ; seul le rate limiting en mémoire les utilise.
-- `GEMINI_API_KEY` n'est pas nécessaire au runtime ; ne pas la monter dans le conteneur de jeu.
 - `TIKTOK_SESSION_COOKIE` est obligatoire si `TIKTOK_ENABLED=true` avec l'adaptateur réel ; `TIKTOK_USERNAME` est facultatif (live par défaut, chaque room peut nommer le sien).
 
 ### 6.2 Démarrage

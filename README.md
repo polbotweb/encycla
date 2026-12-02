@@ -64,7 +64,7 @@ Guides complets (chaque mode a son fichier). Français par défaut, anglais en r
 | Journal des changements | [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.en.md](CHANGELOG.en.md) |
 | Index de `docs/` | [docs/README.md](docs/README.md) | [docs/README.en.md](docs/README.en.md) |
 
-Références techniques : [spécification](docs/SPECIFICATION.md), [protocole](docs/PROTOCOL.md), [modèle de données](docs/DATA-MODEL.md), [TikTok](docs/TIKTOK.md), [déploiement](docs/DEPLOYMENT.md), [sécurité](docs/SECURITY.md), [tests](docs/TESTING.md), [UI/UX](docs/UI-UX.md), [ADR](docs/ADR.md), [125 décisions](docs/DECISIONS.md), [licences](docs/LICENSES.md).
+Références techniques : [spécification](docs/SPECIFICATION.md), [protocole](docs/PROTOCOL.md), [modèle de données](docs/DATA-MODEL.md), [TikTok](docs/TIKTOK.md), [déploiement](docs/DEPLOYMENT.md), [sécurité](docs/SECURITY.md), [tests](docs/TESTING.md), [UI/UX](docs/UI-UX.md), [ADR](docs/ADR.md), [126 décisions](docs/DECISIONS.md), [licences](docs/LICENSES.md).
 
 ---
 

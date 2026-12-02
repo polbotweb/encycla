@@ -48,7 +48,7 @@ These documents are mostly in French and remain the source of truth for the cont
 | [TESTING.md](TESTING.md) | Test pyramid, required cases, coverage, CI. |
 | [UI-UX.md](UI-UX.md) | Screens, tokens, accessibility, overlay, console, RTL. |
 | [ADR.md](ADR.md) | Architecture decisions. |
-| [DECISIONS.md](DECISIONS.md) | 125 explicit decisions and accepted debts. |
+| [DECISIONS.md](DECISIONS.md) | 126 explicit decisions and accepted debts. |
 | [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) | Phases and exit criteria. |
 | [LICENSES.md](LICENSES.md) | Licences for the code, content, fonts and the TikTok connector. |
 

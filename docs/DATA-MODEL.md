@@ -215,6 +215,8 @@ CREATE INDEX questions_pending_status
   ON questions_pending(status, created_at);
 ```
 
+La table `questions_pending` faisait partie du schéma initial (migration 001) ; la migration 006 la supprime (D-126).
+
 ### 3.4 Choix de types
 
 - Les dates sont des `INTEGER` Unix en millisecondes, cohérentes avec le protocole.
@@ -364,7 +366,7 @@ WHERE match_id IN (SELECT id FROM matches WHERE status = 'abandoned')
 
 - Matchs et scores : conservés indéfiniment (volumétrie faible).
 - Sessions expirées : purgées quotidiennement.
-- `questions_pending` : conservées jusqu'à revue.
+- `questions_pending` : table historique, **supprimée** par la migration 006 (D-126) ; le pipeline de revue Gemini n'a jamais été branché.
 - Rooms : mémoire seulement.
 - Aucune purge automatique des joueurs.
 
@@ -480,31 +482,11 @@ contentHash = sha256(
 5. Commit.
 6. Logge le nombre de questions importées et le compte par catégorie.
 
-L'import ne touche jamais `questions_pending`, `players`, `matches` ou `scores`.
+L'import ne touche jamais `players`, `matches` ou `scores`.
 
-### 6.6 Extraction depuis le prototype
+### 6.6 Prototype et pipeline Gemini (retirés, D-126)
 
-Le prototype contient la banque dans `services/geminiService.ts`. L'extraction one-shot doit :
-
-1. Parser les objets de question du fichier source.
-2. Normaliser `base64Image` en `image.url` (ce sont déjà des URLs Wikimedia).
-3. Dédupliquer par sujet normalisé, puis vérifier l'unicité du `contentHash`.
-4. Générer des `id` slugs stables à partir de la catégorie, du sujet et d'un suffixe.
-5. Produire `data/questions.extracted.json`.
-6. Passer `validate-questions`.
-7. Faire une revue humaine de la catégorie, des options et de la bonne réponse.
-8. Copier dans `data/questions.json` uniquement après validation.
-
-Cette extraction legacy (244 questions) est historique : la banque courante est produite par `pnpm run data:wikipedia` (voir D-80 à D-83 et le README). `data/questions.extracted.json` n'est conservé que comme archive et n'est plus comparé à `data/questions.json`.
-
-### 6.7 Pipeline Gemini hors ligne
-
-- Aucun appel Gemini au runtime.
-- `pnpm run content:generate` peut générer des candidats dans `questions_pending`.
-- Chaque candidat est validé par le même schéma.
-- Un humain approuve ou rejette.
-- Seules les questions approuvées sont ajoutées à `data/questions.json`.
-- Les prompts et le modèle sont enregistrés avec le candidat pour l'audit.
+La banque courante est uniquement produite par `pnpm data:wikipedia` (D-80 à D-83). L'extracteur du prototype (`scripts/extract-legacy-questions.ts`, `data/questions.extracted.json`), le script `content:generate` et la table `questions_pending` ont été retirés : ils n'étaient plus utilisés.
 
 ## 7. Leaderboard
 

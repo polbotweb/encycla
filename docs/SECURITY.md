@@ -17,7 +17,7 @@
 4. L'équité des parties (pas de triche, pas de blocage).
 5. Les données personnelles minimales des joueurs.
 6. La disponibilité du serveur et des rooms TikTok.
-7. Les clés Gemini, TikTok et les secrets d'exploitation.
+7. Les clés TikTok et les secrets d'exploitation.
 
 ### 1.2 Frontières de confiance
 
@@ -31,7 +31,6 @@
 | Processus Node | Fiable |
 | SQLite local | Fiable, accès filesystem restreint |
 | `data/questions.json` | Fiable après validation et revue |
-| Gemini | Non fiable, hors ligne uniquement |
 
 ### 1.3 Attaquants considérés
 
@@ -344,7 +343,6 @@ Cross-Origin-Resource-Policy: same-origin
 | `TIKTOK_USERNAME` | serveur | si TikTok |
 | `TIKTOK_SESSION_COOKIE` | serveur | si TikTok |
 | `TIKTOK_ENABLED` | serveur | non |
-| `GEMINI_API_KEY` | scripts offline | non |
 | `PUBLIC_ORIGIN` | serveur | oui en production |
 | `LOG_LEVEL` | serveur | non |
 
@@ -354,20 +352,12 @@ Cross-Origin-Resource-Policy: same-origin
 - `.env.example` ne contient que des placeholders.
 - Aucune variable secrète n'est préfixée `VITE_`.
 - `vite.config.ts` ne définit aucune clé.
-- Le bundle client est scanné en CI pour `AIza`, `sess_`, `ADMIN_TOKEN`, `GEMINI`.
 - Les logs redacted : `Authorization`, `token`, `cookie`, `password`, `secret`, `key`.
 - Les tokens ne sont jamais dans les URLs HTTP (fragment pour overlay/control).
 - Les clés sont chargées au démarrage et validées ; le serveur refuse de démarrer si une clé obligatoire manque en production.
 - Rotation documentée dans [DEPLOYMENT.md](DEPLOYMENT.md).
 
-### 9.3 Gemini
-
-- Utilisé uniquement par les scripts de contenu, jamais au runtime.
-- La clé n'est jamais présente dans le conteneur de jeu.
-- Les réponses Gemini sont non fiables : validation, revue humaine, aucune exécution.
-- Les prompts ne contiennent aucune donnée personnelle.
-
-### 9.4 TikTok
+### 9.3 TikTok
 
 - Le cookie de session TikTok est un secret critique.
 - Jamais loggué, jamais exposé à l'overlay.
@@ -379,8 +369,6 @@ Cross-Origin-Resource-Policy: same-origin
 - Les questions et articles sont revus par un humain.
 - Aucun HTML, aucun Markdown non échappé.
 - Les images sont créditées et sous licence vérifiée.
-- Pas de contenu généré par Gemini sans revue.
-- Les candidats sont stockés avec leur modèle et prompt.
 - Un contenu signalé peut être retiré de `questions.json` puis réimporté.
 - Aucune donnée personnelle dans les questions.
 
