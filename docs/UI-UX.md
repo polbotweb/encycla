@@ -14,7 +14,7 @@ Encycla doit évoquer une encyclopédie multimédia de salon, mais rester un jeu
 - **encyclopédique** : titres serif, filets fins, petites capitales, références visuelles ;
 - **arcade sobre** : timer proéminent, options franches, transitions courtes ;
 - **accessible** : contraste AA, focus visible, aucun signal uniquement coloré ;
-- **scène TikTok** : overlay lisible à 1080p, sans contrôles, sans son.
+- **scène TikTok** : overlay lisible à 1080p, sans contrôles, sans son ; live téléphone 9:16 lisible une fois l’écran enregistré, commandes masquables (D-125).
 
 Aucune référence à la marque encyclopédique historique dans l'interface, les assets, les textes ou les métadonnées. Le nom du jeu est **Encycla MindMaze**.
 
@@ -26,6 +26,8 @@ Aucune référence à la marque encyclopédique historique dans l'interface, les
 | `/` + état room | Player | Lobby / Countdown / Question / Reveal / Article / Level complete / Results |
 | `/?mode=overlay&room=CODE#token=...` | Overlay | Vue OBS lecture seule |
 | `/?mode=control&room=CODE#token=...` | Control | Console host TikTok |
+| `/?mode=admin` | Streamer | Console streamer (jeton admin) |
+| `/?mode=mobile-live` | Streamer | Live téléphone : jeu + commandes, jeton admin (D-125) |
 | `/?mode=leaderboard` | Player | Leaderboard |
 | `/?mode=join&code=CODE` | Player | Join prérempli |
 

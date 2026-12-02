@@ -642,10 +642,14 @@ Une fonctionnalité est terminée si :
 | `mobile-pixel` | Pixel 7 (tactile) | idem | `play-modes.spec.ts` |
 | `mobile-iphone` | iPhone 14 (tactile, rendu Chromium) | idem | `play-modes.spec.ts` |
 | `tiktok` | Desktop Chrome | `TIKTOK_ENABLED=true TIKTOK_ADAPTER=fake` (port 3101) | `tiktok.spec.ts` |
+| `tiktok-mobile-pixel` | Pixel 7 (tactile) | idem | `mobile-live.spec.ts` |
+| `tiktok-mobile-iphone` | iPhone 14 (tactile, rendu Chromium) | idem | `mobile-live.spec.ts` |
 
 `play-modes.spec.ts`, en fr/en/ar : solo CLASSIC jusqu'au classement final, salon privé (code, lien, prêt, question, article, question suivante), matchmaking public (duel CONTEST), et TikTok désactivé : aucun point d'entrée TikTok, tous les liens répondent, overlay/console expliquent au lieu de casser, `POST /api/tiktok/rooms` refusé. Aucune erreur console ni réponse 4xx/5xx de l'application.
 
 `tiktok.spec.ts` : console streamer (jeton admin, n'importe quel live) → liens overlay/console → overlay 1920×1080 + console → 4 spectateurs `A`/`B`/`C`/`D` via le chat simulé (un bavardage ignoré) → révélation avec leurs pseudos → 20 questions passées depuis la console → classement final → fermeture ; console en en/ar (RTL, axe) ; jeton refusé.
+
+`mobile-live.spec.ts` (Pixel 7 et iPhone 14, chat simulé, D-125) : `/?mode=mobile-live` → déverrouiller, connecter un live, axe, masquer/afficher les commandes, démarrer, réponses du chat dans les dernières réponses et le classement, voix, question suivante, fermer ; variante arabe (RTL, axe). Le jeu sans TikTok charge la même page (`health.spec.ts`) et affiche le formulaire d'accès, sans casser le jeu web.
 
 L'adaptateur réel est testé sans réseau dans `tests/tiktok/connector.test.ts` : `tiktokSetup` câble `LiveTikTokAdapter` sur le live nommé par la room, avec un `tiktok-live-connector` simulé (options, conversion des messages, déconnexions).
 
@@ -687,4 +691,4 @@ Résultat au 2026-11-18 : 23/24 parcours verts au premier passage (bureau, iPhon
 ## Avec et sans TikTok
 
 - Sans TikTok : `pnpm run test:e2e` (projets `chromium`, `mobile-pixel`, `mobile-iphone`) ; `pnpm check:no-tiktok` construit et lance le jeu sans le paquet optionnel, TikTok coupé puis chat simulé, et interroge `/api/health`, `/readyz`, `/metrics` (aussi en CI).
-- Avec TikTok : projet `tiktok` (serveur `TIKTOK_ADAPTER=fake`) : console streamer, overlay OBS, contrôle, réponses A/B/C/D du chat, axe sur chaque écran. Un vrai live reste à tester à la main (voir `docs/TIKTOK.md`).
+- Avec TikTok : projet `tiktok` (serveur `TIKTOK_ADAPTER=fake`) : console streamer, overlay OBS, contrôle, réponses A/B/C/D du chat, axe sur chaque écran. Projets `tiktok-mobile-pixel` et `tiktok-mobile-iphone` : live téléphone (`mobile-live.spec.ts`, axe, RTL). Un vrai live reste à tester à la main (voir `docs/TIKTOK.md`).

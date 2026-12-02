@@ -269,3 +269,58 @@ test('TikTok: streamer console, OBS overlay and control console', async ({ brows
   await admin.getByRole('button', { name: t('admin.closeRoom') }).click();
   await ctx.close();
 });
+
+test('TikTok: phone-first live page', async ({ browser }) => {
+  test.setTimeout(180_000);
+  const t = tr('fr');
+  const ctx = await context(browser, 'mobile');
+  const page = await ctx.newPage();
+  await page.goto(`${TIKTOK}/?mode=mobile-live&lang=fr`);
+  await page.getByLabel(t('admin.token')).fill(E2E_ADMIN_TOKEN);
+  await page.getByRole('button', { name: t('admin.unlock') }).click();
+  const close = page.getByRole('button', { name: t('admin.closeRoom') });
+  if (await close.isVisible()) await close.click();
+  await page.getByRole('button', { name: t('mobileLive.connect') }).click();
+  await expect(page.getByText(t('overlay.join'))).toBeVisible();
+  await shot(page, 'mobile-fr-tiktok-live-lobby');
+
+  await page.getByRole('button', { name: t('control.start') }).click();
+  await expect(page.getByRole('timer')).toBeVisible({ timeout: 10_000 });
+  await page.request.post(`${TIKTOK}/api/admin/tiktok/chat`, {
+    headers: { Authorization: `Bearer ${E2E_ADMIN_TOKEN}` },
+    data: { uniqueId: 'camille_live', comment: 'A' },
+  });
+  await expect(page.getByText('camille_live').first()).toBeVisible();
+  await page.getByTestId('mobile-live-hide-controls').click();
+  await expect(page.getByTestId('mobile-live-controls')).toHaveCount(0);
+  await shot(page, 'mobile-fr-tiktok-live-question');
+  await page.getByTestId('mobile-live-show-controls').click();
+  await page.getByRole('button', { name: t('control.close') }).click();
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: t('common.confirm') })
+    .click();
+  await ctx.close();
+
+  const ar = tr('ar');
+  const arabic = await context(browser, 'mobile');
+  const arPage = await arabic.newPage();
+  await arPage.goto(`${TIKTOK}/?mode=mobile-live&lang=ar`);
+  await expect(arPage.locator('html')).toHaveAttribute('dir', 'rtl');
+  await arPage.getByLabel(ar('admin.token')).fill(E2E_ADMIN_TOKEN);
+  await arPage.getByRole('button', { name: ar('admin.unlock') }).click();
+  const closeAr = arPage.getByRole('button', { name: ar('admin.closeRoom') });
+  if (await closeAr.isVisible()) await closeAr.click();
+  await arPage.getByRole('button', { name: ar('mobileLive.connect') }).click();
+  await arPage.getByRole('button', { name: ar('control.start') }).click();
+  await expect(arPage.getByRole('timer')).toBeVisible({ timeout: 10_000 });
+  await arPage.getByTestId('mobile-live-hide-controls').click();
+  await shot(arPage, 'mobile-ar-tiktok-live-question');
+  await arPage.getByTestId('mobile-live-show-controls').click();
+  await arPage.getByRole('button', { name: ar('control.close') }).click();
+  await arPage
+    .getByRole('dialog')
+    .getByRole('button', { name: ar('common.confirm') })
+    .click();
+  await arabic.close();
+});

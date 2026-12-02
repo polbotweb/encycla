@@ -33,6 +33,10 @@ Comportement :
 
 `TIKTOK_USERNAME` n'est qu'un live **par défaut**. Chaque room peut nommer le live à suivre (`liveUsername`, champ « Live TikTok à suivre » de la console streamer, `@` facultatif, 2–24 caractères `A-Z a-z 0-9 . _`). Si c'est un autre live que celui suivi, le connecteur se reconnecte sur ce live ; la room est créée tout de suite et l'overlay affiche « Reconnexion du chat… » jusqu'à la connexion (`connected` dans la réponse). Une seule room TikTok à la fois.
 
+## Live depuis un téléphone (D-125)
+
+Pour un live **sans ordinateur ni OBS** : ouvrir `https://<domaine>/?mode=mobile-live` dans le navigateur du téléphone, déverrouiller avec `ADMIN_TOKEN`, connecter le `@` du live, puis partager cet écran dans un live TikTok (partage d'écran dans l'application, si le compte le permet). Une seule page affiche le jeu et les commandes tactiles (masquables). Pas à pas : README §5.7. Les modes OBS et console restent disponibles.
+
 ## Guide streamer (pas à pas)
 
 1. Ouvrir `https://<domaine>/?mode=admin`, coller `ADMIN_TOKEN`, **Déverrouiller**. Le jeton reste dans la page (jamais stocké).

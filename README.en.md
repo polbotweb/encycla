@@ -25,7 +25,7 @@ Encycla MindMaze is a real-time multiplayer picture quiz. Each question shows a 
 - **3,329 questions** in **23 categories** (including Dogs & Cats, Arab & Islamic monuments, World dishes, Cities, Painters), all generated from Wikipedia, Wikidata and Wikimedia Commons (author, licence and revision permalink for each). No invented content.
 - **French (default), English and Arabic** (right-to-left).
 - **Without TikTok**: solo, private rooms, public matchmaking, on desktop and mobile.
-- **With TikTok Live**: viewers of **any live** answer `A`, `B`, `C` or `D` in the chat; OBS overlay and streamer consoles.
+- **With TikTok Live**: viewers of **any live** answer `A`, `B`, `C` or `D` in the chat; OBS overlay and streamer consoles; or a phone-only live (below).
 - **Automatic voice**: the browser's own speech synthesis reads the question, A/B/C/D, the time left and the correct answer in the question language. On by default on the TikTok overlay and console, off by default for players (header button). No voice for the language on the device: a notice, never another language's voice. OBS setup: [docs/TIKTOK.md](docs/TIKTOK.md#voix-automatique-et-obs-d-115).
 - **Server-authoritative**: scores, timing and lives are computed on the server; the correct answer is never sent before the reveal.
 
@@ -44,6 +44,28 @@ Encycla MindMaze is a real-time multiplayer picture quiz. Each question shows a 
 | TikTok overlay                                                      | Streamer console                                                  |
 | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | ![Overlay](docs/screenshots/desktop-fr-tiktok-overlay-question.png) | ![Streamer console](docs/screenshots/desktop-fr-tiktok-admin.png) |
+
+### TikTok Live from a phone
+
+To run a live **from a phone only**, with no computer and no OBS. The hosted server reads the TikTok chat by username (the existing connector). On the phone you open a game page and share that screen in a TikTok Live (in-app screen share). **Screen-share live may depend on account eligibility**; we do not document TikTok’s exact requirements here.
+
+1. On the phone, open the browser (Safari, Chrome…) and go to `https://<your-domain>/?mode=mobile-live`. Keep the phone in **portrait**.
+2. Paste the `ADMIN_TOKEN` and **Unlock**. The token stays in the page and is never saved.
+3. Enter the **`@` of the live** the server should follow (usually yours), choose CLASSIC or SUBJECT (category, difficulty), the question language and the time per question, then **Connect the live**.
+4. Open the TikTok app, start a live with **screen sharing** if your account allows it, and share the browser screen where Encycla is open. Switch back to the Encycla page so viewers see the game.
+5. **Start** the match. Viewers comment `A`, `B`, `C` or `D` as usual. The screen shows the image, the four answers, the timer, the leaderboard and the latest answers.
+6. The large controls at the bottom (pause, next question, voice on/off, close) can be **hidden** so the live mostly shows the game; **Show controls** brings them back.
+7. The page keeps the screen awake while it stays in the foreground, and respects notches (`safe-area`). Automatic voice (the browser’s speech synthesis) is on by default; turn it off or adjust it in the panel. If the phone has no voice for the question language, nothing is read in another language.
+
+| Phone lobby                                                           | Question, controls hidden                                                   |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| ![Phone live lobby](docs/screenshots/mobile-fr-tiktok-live-lobby.png) | ![Phone live question](docs/screenshots/mobile-fr-tiktok-live-question.png) |
+
+![Phone live in Arabic, right to left](docs/screenshots/mobile-ar-tiktok-live-question.png)
+
+The desktop modes remain available: streamer console `/?mode=admin`, OBS overlay, control console. The web game without TikTok is unchanged.
+
+**Limits**: the browser must stay visible for screen sharing and the wake lock to work; only one TikTok room at a time; the TikTok connector is the same as in desktop mode (unofficial, optional, see [docs/TIKTOK.md](docs/TIKTOK.md)).
 
 ## Player guide
 

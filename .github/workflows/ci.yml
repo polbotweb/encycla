@@ -78,7 +78,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      # Solo, private room and matchmaking on Pixel 7 and iPhone 14 emulation (touch), fr/en/ar.
+      # Solo, private room, matchmaking, and phone-first TikTok live on Pixel 7 and iPhone 14 (touch), fr/en/ar.
       - run: pnpm run test:e2e:mobile
       - uses: actions/upload-artifact@v4
         if: failure()

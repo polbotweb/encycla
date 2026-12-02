@@ -26,7 +26,7 @@
 2. [Fonctionnalités](#2-fonctionnalités)
 3. [Modes de jeu](#3-modes-de-jeu)
 4. [Guide du joueur](#4-guide-du-joueur)
-5. [Guide du streamer TikTok](#5-guide-du-streamer-tiktok)
+5. [Guide du streamer TikTok](#5-guide-du-streamer-tiktok) (dont [live depuis un téléphone](#57-live-tiktok-depuis-un-téléphone))
 6. [Langues](#6-langues)
 7. [Guide de l'hébergeur / administrateur](#7-guide-de-lhébergeur--administrateur)
 8. [Configuration (`.env`)](#8-configuration-env)
@@ -65,13 +65,13 @@ Principes d'architecture :
 | --- | --- |
 | Jeu | CLASSIC (10 niveaux de 20 questions), SUBJECT (une catégorie, 20 questions), CONTEST (duel de 10 questions), vies, séries, bonus de vitesse, article après chaque question. |
 | Multijoueur | Salons privés à code (2 à 8 joueurs), matchmaking public par mode/catégorie/difficulté/langue, vote « petit salon » après 2 minutes, reconnexion transparente. |
-| TikTok | Room TikTok pour n'importe quel live, jusqu'à 100 spectateurs, parseur strict des commentaires, overlay OBS en lecture seule, console de jeu, console streamer `/?mode=admin`, chat simulé pour les démos. |
+| TikTok | Room TikTok pour n'importe quel live, jusqu'à 100 spectateurs, parseur strict des commentaires, overlay OBS en lecture seule, console de jeu, console streamer `/?mode=admin`, page téléphone `/?mode=mobile-live`, chat simulé pour les démos. |
 | Classement | Classement global (multijoueur et TikTok ; le solo n'est pas classé), filtres par mode et par source. |
 | Contenu | Banque Wikipédia/Commons/Wikidata, crédits par image, licences libres uniquement, traductions réelles ou question retirée de la langue. |
 | Interface | React 19, thème sombre AA, clavier (`A`–`D`, `1`–`4`, `M` pour le son, `Échap` pour quitter), annonces lecteur d'écran, voix automatique (synthèse vocale du navigateur, fr/en/ar), sons synthétisés, PWA (manifeste, icônes *maskable*). |
 | Images | Proxy same-origin `/img` : aucun nom de fichier ni crédit avant la révélation, métadonnées retirées, cache disque plafonné. |
 | Exploitation | Docker non-root, Caddy HTTPS, SQLite avec repli mémoire, validation de configuration *fail-fast*, sondes `/healthz` et `/readyz`, métriques Prometheus `/metrics` (admin), logs JSON, sauvegardes SQLite à chaud vérifiées et tournantes. |
-| Qualité | TypeScript strict, 513 tests Vitest, 59 tests Playwright (bureau, Pixel 7, iPhone 14, TikTok simulé, voix), build et démarrage vérifiés sans le paquet TikTok, test de charge, `pnpm audit` sans vulnérabilité, CI complète. |
+| Qualité | TypeScript strict, 521 tests Vitest, 64 tests Playwright (bureau, Pixel 7, iPhone 14, TikTok simulé, live téléphone, voix), build et démarrage vérifiés sans le paquet TikTok, test de charge, `pnpm audit` sans vulnérabilité, CI complète. |
 
 ## 3. Modes de jeu
 
@@ -198,6 +198,28 @@ Avec `TIKTOK_ADAPTER=fake`, la console streamer affiche « Chat simulé (démo) 
 ### 5.6 Fin du live
 
 **Fermer le salon** (console streamer ou console de jeu) révoque les liens overlay/console et libère la place : une seule room TikTok à la fois.
+
+### 5.7 Live TikTok depuis un téléphone
+
+Pour animer un live **depuis un téléphone seulement**, sans ordinateur ni OBS. Le serveur hébergé lit le chat TikTok par nom d'utilisateur (le connecteur existant). Sur le téléphone, vous ouvrez une page du jeu et vous partagez cet écran dans un live TikTok (partage d'écran dans l'application). **La possibilité de lancer un live en partage d'écran peut dépendre de l'éligibilité du compte** ; nous ne détaillons pas ici les conditions de TikTok.
+
+1. Sur le téléphone, ouvrez le navigateur (Safari, Chrome…) et allez sur `https://<votre-domaine>/?mode=mobile-live`. Gardez le téléphone en **portrait**.
+2. Collez l'`ADMIN_TOKEN` et **Déverrouiller**. Le jeton reste dans la page et n'est jamais enregistré.
+3. Saisissez le **`@` du live** que le serveur doit suivre (le vôtre, en général), choisissez CLASSIC ou SUBJECT (catégorie, difficulté), la langue des questions, le temps par question, puis **Connecter le live**.
+4. Ouvrez l'application TikTok, démarrez un live en **partage d'écran** si votre compte le permet, et partagez l'écran du navigateur où Encycla est ouvert. Revenez sur la page Encycla pour que les spectateurs voient le jeu.
+5. **Démarrer** la partie. Les spectateurs commentent `A`, `B`, `C` ou `D` comme d'habitude. L'écran affiche l'image, les quatre réponses, le chronomètre, le classement et les dernières réponses.
+6. Les grandes commandes en bas (pause, question suivante, voix on/off, fermer) peuvent être **masquées** pour que le live montre surtout le jeu ; **Afficher les commandes** les ramène.
+7. La page empêche l'écran de s'éteindre tant qu'elle reste au premier plan, et respecte les encoches (`safe-area`). La voix automatique (synthèse vocale du navigateur) est activée par défaut ; coupez-la ou réglez-la dans le panneau. S'il n'y a pas de voix pour la langue des questions sur le téléphone, rien n'est lu dans une autre langue.
+
+| Lobby sur le téléphone | Question, commandes masquées |
+| --- | --- |
+| ![Lobby du live téléphone](docs/screenshots/mobile-fr-tiktok-live-lobby.png) | ![Question du live téléphone](docs/screenshots/mobile-fr-tiktok-live-question.png) |
+
+![Live téléphone en arabe, de droite à gauche](docs/screenshots/mobile-ar-tiktok-live-question.png)
+
+Les modes ordinateur restent disponibles : console streamer `/?mode=admin`, overlay OBS, console de jeu. Le jeu web sans TikTok n'est pas modifié.
+
+**Limites** : le navigateur doit rester visible pour que le partage d'écran et le verrouillage d'écran fonctionnent ; une seule room TikTok à la fois ; le connecteur TikTok est le même qu'en mode bureau (non officiel, optionnel, voir [docs/TIKTOK.md](docs/TIKTOK.md)).
 
 ## 6. Langues
 
@@ -347,7 +369,7 @@ Migrations et synchronisation des questions s'appliquent au démarrage du serveu
 | `pnpm format` / `pnpm format:check` | Prettier. |
 | `pnpm test` / `pnpm test:coverage` | Vitest (unitaires, intégration Socket.io, jsdom + axe) avec seuils de couverture. |
 | `pnpm test:e2e` | Playwright, tous les projets (bureau, mobiles, TikTok). |
-| `pnpm test:e2e:desktop` / `pnpm test:e2e:mobile` | Bureau + TikTok ; Pixel 7 + iPhone 14. |
+| `pnpm test:e2e:desktop` / `pnpm test:e2e:mobile` | Bureau + TikTok (overlay/console) ; Pixel 7 + iPhone 14 (jeu web et live téléphone). |
 | `pnpm test:load` | Charge : 25 duels CONTEST (50 sockets) contre `BASE_URL`. |
 | `pnpm docs:screenshots` | Régénère `docs/screenshots/` depuis l'application construite. |
 | `pnpm data:wikipedia` | (Re)génère la banque depuis Wikipédia/Commons/Wikidata (`--offline` : depuis le cache). |
