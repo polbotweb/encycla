@@ -22,6 +22,7 @@ const EXTERNAL = Boolean(EXTERNAL_BASE_URL || EXTERNAL_TIKTOK_BASE_URL);
 /** Specs that cover the three web ways to play; they also run on phones. */
 const PLAY_SPECS = /play-modes\.spec\.ts/;
 const TIKTOK_SPECS = /tiktok\.spec\.ts/;
+const MOBILE_LIVE_SPECS = /mobile-live\.spec\.ts/;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -46,7 +47,7 @@ export default defineConfig({
     : [
         {
           name: 'chromium',
-          testIgnore: [TIKTOK_SPECS, /screenshots\.spec\.ts/],
+          testIgnore: [TIKTOK_SPECS, MOBILE_LIVE_SPECS, /screenshots\.spec\.ts/],
           use: { ...devices['Desktop Chrome'] },
         },
         {
@@ -65,6 +66,25 @@ export default defineConfig({
           testMatch: TIKTOK_SPECS,
           use: {
             ...devices['Desktop Chrome'],
+            baseURL: EXTERNAL_TIKTOK_BASE_URL ?? `http://127.0.0.1:${TIKTOK_PORT}`,
+          },
+        },
+        {
+          name: 'tiktok-mobile-pixel',
+          testMatch: MOBILE_LIVE_SPECS,
+          use: {
+            ...devices['Pixel 7'],
+            baseURL: EXTERNAL_TIKTOK_BASE_URL ?? `http://127.0.0.1:${TIKTOK_PORT}`,
+          },
+        },
+        {
+          // iPhone viewport, touch and user agent, rendered by Chromium (no WebKit in CI images).
+          name: 'tiktok-mobile-iphone',
+          testMatch: MOBILE_LIVE_SPECS,
+          use: {
+            ...devices['iPhone 14'],
+            browserName: 'chromium',
+            defaultBrowserType: 'chromium',
             baseURL: EXTERNAL_TIKTOK_BASE_URL ?? `http://127.0.0.1:${TIKTOK_PORT}`,
           },
         },

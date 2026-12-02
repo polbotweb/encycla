@@ -32,6 +32,16 @@ test('streamer screens load their split chunk under the CSP', async ({ page }) =
   expect(errors).toEqual([]);
 });
 
+test('the phone-first live page loads when TikTok is off', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?mode=mobile-live&lang=en');
+  await expect(page.getByRole('heading', { name: 'TikTok Live from a phone' })).toBeVisible();
+  await expect(page.getByLabel('Admin token')).toBeVisible();
+  await expect(page.getByText(/Share this screen in a TikTok Live/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('the web manifest, icon and social meta are served', async ({ page, request }) => {
   const manifest = await request.get('/manifest.webmanifest');
   expect(manifest.ok()).toBe(true);
