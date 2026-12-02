@@ -34,6 +34,9 @@ const AdminView = lazy(() =>
 const ControlView = lazy(() =>
   import('./views/ControlView').then((module) => ({ default: module.ControlView })),
 );
+const MobileLiveView = lazy(() =>
+  import('./views/MobileLiveView').then((module) => ({ default: module.MobileLiveView })),
+);
 
 function RoomView({ phase }: { phase: RoomPhase | null }) {
   switch (phase) {
@@ -147,7 +150,11 @@ export default function App() {
   const [route] = useState(() => {
     const parsed = parseRoute(window.location.search, window.location.hash);
     const scope: VoiceScope =
-      parsed.kind === 'overlay' ? 'overlay' : parsed.kind === 'player' ? 'player' : 'console';
+      parsed.kind === 'overlay' || parsed.kind === 'mobile-live'
+        ? 'overlay'
+        : parsed.kind === 'player'
+          ? 'player'
+          : 'console';
     useVoiceStore.getState().init(scope);
     return parsed;
   });
@@ -170,6 +177,17 @@ export default function App() {
     return (
       <Suspense fallback={<main className="min-h-dvh" aria-busy="true" />}>
         <ControlView
+          roomCode={route.roomCode}
+          token={route.token}
+          {...(route.overlayToken ? { overlayToken: route.overlayToken } : {})}
+        />
+      </Suspense>
+    );
+  }
+  if (route.kind === 'mobile-live') {
+    return (
+      <Suspense fallback={<main className="min-h-dvh" aria-busy="true" />}>
+        <MobileLiveView
           roomCode={route.roomCode}
           token={route.token}
           {...(route.overlayToken ? { overlayToken: route.overlayToken } : {})}

@@ -80,6 +80,26 @@ describe('parseRoute', () => {
     expect(parseRoute('?mode=leaderboard', '')).toMatchObject({ screen: 'leaderboard' });
     expect(parseRoute('?mode=admin', '')).toEqual({ kind: 'admin' });
   });
+
+  it('opens the phone-first TikTok live page and reads tokens from the fragment', () => {
+    expect(parseRoute('?mode=mobile-live', '')).toEqual({
+      kind: 'mobile-live',
+      roomCode: '',
+      token: '',
+      overlayToken: undefined,
+    });
+    expect(
+      parseRoute(
+        '?mode=mobile-live&room=abcdef&token=leak',
+        '#token=ctl_secret&overlay=ovl_secret',
+      ),
+    ).toEqual({
+      kind: 'mobile-live',
+      roomCode: 'ABCDEF',
+      token: 'ctl_secret',
+      overlayToken: 'ovl_secret',
+    });
+  });
 });
 
 describe('format helpers', () => {

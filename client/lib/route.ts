@@ -2,11 +2,13 @@ export type AppRoute =
   | { kind: 'player'; screen: 'home' | 'leaderboard'; code: string }
   | { kind: 'overlay'; roomCode: string; token: string }
   | { kind: 'control'; roomCode: string; token: string; overlayToken: string | undefined }
-  | { kind: 'admin' };
+  | { kind: 'admin' }
+  | { kind: 'mobile-live'; roomCode: string; token: string; overlayToken: string | undefined };
 
 /**
  * `/?mode=overlay&room=CODE#token=...` — the token lives in the fragment so it never reaches
- * the HTTP server or its logs (D-76).
+ * the HTTP server or its logs (D-76). The phone live page (`/?mode=mobile-live`) uses the same
+ * fragment once a room is open (D-125).
  */
 export function parseRoute(search: string, hash: string): AppRoute {
   const query = new URLSearchParams(search);
@@ -28,6 +30,14 @@ export function parseRoute(search: string, hash: string): AppRoute {
   }
   if (mode === 'admin') {
     return { kind: 'admin' };
+  }
+  if (mode === 'mobile-live') {
+    return {
+      kind: 'mobile-live',
+      roomCode: room,
+      token,
+      overlayToken: fragment.get('overlay') ?? undefined,
+    };
   }
   if (mode === 'leaderboard') {
     return { kind: 'player', screen: 'leaderboard', code: '' };

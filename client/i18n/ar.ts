@@ -397,6 +397,23 @@ export const ar: Record<MessageKey, Message> = {
   },
   'admin.conn.offline': 'يبدو أن البث متوقف (محاولات متباعدة حتى دقيقتين)',
 
+  // ---- phone-first TikTok live (D-125)
+  'mobileLive.title': 'بث تيك توك مباشر من الهاتف',
+  'mobileLive.shareHint':
+    'شارك هذه الشاشة في بث تيك توك مباشر. قد تعتمد إمكانية مشاركة الشاشة على أهلية الحساب؛ لا نوثّق هنا شروط تيك توك بالتفصيل.',
+  'mobileLive.setup': 'إعداد البث',
+  'mobileLive.connect': 'توصيل البث',
+  'mobileLive.controls': 'عناصر التحكم',
+  'mobileLive.hideControls': 'إخفاء عناصر التحكم',
+  'mobileLive.showControls': 'إظهار عناصر التحكم',
+  'mobileLive.lastAnswers': 'آخر الإجابات',
+  'mobileLive.answered': 'أجاب {name}',
+  'mobileLive.answeredLetter': '{name} : {letter}',
+  'mobileLive.locked': 'أجاب',
+  'mobileLive.voiceOn': 'الصوت مفعّل',
+  'mobileLive.voiceOff': 'الصوت متوقف',
+  'mobileLive.noAnswers': 'لا إجابات بعد',
+
   // ---- stream overlay
   'overlay.title': 'ENCYCLA مباشر',
   'overlay.live': 'مباشر',

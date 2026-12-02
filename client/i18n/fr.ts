@@ -335,6 +335,23 @@ export const fr = {
   'admin.conn.attempts': { one: '{count} échec', other: '{count} échecs' },
   'admin.conn.offline': 'le live semble hors ligne (essais espacés jusqu’à 2 min)',
 
+  // ---- phone-first TikTok live (D-125)
+  'mobileLive.title': 'Live TikTok depuis un téléphone',
+  'mobileLive.shareHint':
+    'Partagez cet écran dans un live TikTok. La possibilité de lancer un live en partage d’écran peut dépendre de l’éligibilité du compte ; nous ne détaillons pas ici les conditions de TikTok.',
+  'mobileLive.setup': 'Préparer le live',
+  'mobileLive.connect': 'Connecter le live',
+  'mobileLive.controls': 'Commandes',
+  'mobileLive.hideControls': 'Masquer les commandes',
+  'mobileLive.showControls': 'Afficher les commandes',
+  'mobileLive.lastAnswers': 'Dernières réponses',
+  'mobileLive.answered': '{name} a répondu',
+  'mobileLive.answeredLetter': '{name} : {letter}',
+  'mobileLive.locked': 'Répondu',
+  'mobileLive.voiceOn': 'Voix activée',
+  'mobileLive.voiceOff': 'Voix coupée',
+  'mobileLive.noAnswers': 'Aucune réponse pour le moment',
+
   // ---- stream overlay
   'overlay.title': 'ENCYCLA EN DIRECT',
   'overlay.live': 'EN DIRECT',

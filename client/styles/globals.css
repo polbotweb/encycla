@@ -83,3 +83,31 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.mobile-live-root {
+  background: var(--bg);
+}
+
+/* Phone-first 9:16 live page (D-125): fill the screen, honour notches, stay readable when recorded. */
+.mobile-live {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  height: 100svh;
+  min-height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  background: var(--bg);
+}
+
+@media (min-width: 520px) {
+  .mobile-live {
+    max-width: min(100vw, calc(100dvh * 9 / 16));
+    margin-inline: auto;
+    box-shadow: 0 0 0 1px rgb(var(--border-rgb) / 0.4);
+  }
+}

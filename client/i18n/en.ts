@@ -324,6 +324,23 @@ export const en: Record<MessageKey, Message> = {
   'admin.conn.attempts': { one: '{count} failure', other: '{count} failures' },
   'admin.conn.offline': 'the live looks offline (retries spaced up to 2 min)',
 
+  // ---- phone-first TikTok live (D-125)
+  'mobileLive.title': 'TikTok Live from a phone',
+  'mobileLive.shareHint':
+    'Share this screen in a TikTok Live. Screen-share live may depend on account eligibility; we do not document TikTok’s exact requirements here.',
+  'mobileLive.setup': 'Set up the live',
+  'mobileLive.connect': 'Connect the live',
+  'mobileLive.controls': 'Controls',
+  'mobileLive.hideControls': 'Hide controls',
+  'mobileLive.showControls': 'Show controls',
+  'mobileLive.lastAnswers': 'Latest answers',
+  'mobileLive.answered': '{name} answered',
+  'mobileLive.answeredLetter': '{name}: {letter}',
+  'mobileLive.locked': 'Answered',
+  'mobileLive.voiceOn': 'Voice on',
+  'mobileLive.voiceOff': 'Voice off',
+  'mobileLive.noAnswers': 'No answers yet',
+
   // ---- stream overlay
   'overlay.title': 'ENCYCLA LIVE',
   'overlay.live': 'LIVE',
