@@ -455,6 +455,7 @@ Cross-Origin-Resource-Policy: same-origin
 - Versions Node 22 LTS et pnpm verrouillées.
 - `pnpm audit --prod` en CI.
 - Dependabot ou `pnpm audit` hebdomadaire.
+- Décembre 2026 : GHSA-v775-f652-7rv6 (`engine.io` < 6.6.12, déni de service sur une erreur d'upgrade) et GHSA-37g9-w4hg-h9qr (`ws` 8.x < 8.23.0, déni de service par réponses pong illimitées), signalées via `socket.io@4.8.4` (dernière version publiée, qui demande encore `engine.io@~6.6.0`). Correctif dans `package.json` (`pnpm.overrides`) : `engine.io@6.6.13` et `socket.io-adapter@2.5.9` (déjà dans les plages de socket.io) ; `ws@8.23.1`, car `engine.io-client@6.6.8` exige encore `ws@~8.21.0`. À part : `cross-spawn@7.1.2` (dev, eslint ; GHSA-ghv9-86vm-4v8m). Pas d'exception d'audit.
 - Aucune dépendance CDN dans `index.html`.
 - Pas de police distante, pas de script tiers.
 - Docker : image de base `node:22-alpine` épinglée par digest en production.
