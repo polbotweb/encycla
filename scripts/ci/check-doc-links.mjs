@@ -4,11 +4,12 @@
  * path (and, when a fragment is present, to a heading in that file).
  * Usage: node scripts/ci/check-doc-links.mjs
  */
-import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
+import { exit, stderr, stdout } from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 function walk(dir, acc = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -92,8 +93,8 @@ for (const file of files) {
 }
 
 if (problems.length > 0) {
-  console.error(`Doc link check failed (${problems.length}):`);
-  for (const problem of problems) console.error(`  ${problem}`);
-  process.exit(1);
+  stderr.write(`Doc link check failed (${problems.length}):\n`);
+  for (const problem of problems) stderr.write(`  ${problem}\n`);
+  exit(1);
 }
-console.log(`Doc link check passed (${files.length} markdown files).`);
+stdout.write(`Doc link check passed (${files.length} markdown files).\n`);
