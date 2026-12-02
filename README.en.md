@@ -3,103 +3,156 @@
 </p>
 
 <p align="center">
-  <strong>The visual encyclopedia game.</strong> Identify the subject of the photo, answer before the timer, then read the story behind the image.
+  <strong>The visual encyclopaedia game.</strong> Identify the subject of the photo, answer before time runs out, then read the story behind the image.
 </p>
 
 <p align="center">
   <a href="https://github.com/polbotweb/encycla/actions/workflows/ci.yml"><img src="https://github.com/polbotweb/encycla/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <img src="https://img.shields.io/badge/licence-MIT-blue" alt="MIT licence">
+  <img src="https://img.shields.io/badge/node-22-339933" alt="Node 22">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
   <img src="https://img.shields.io/badge/languages-fr%20%7C%20en%20%7C%20ar-8b5cf6" alt="fr, en, ar">
 </p>
 
-<p align="center"><a href="README.md">Version française (complète)</a></p>
+<p align="center"><a href="README.md">Version française</a> · <a href="docs/README.en.md">Documentation index</a></p>
 
-> This is a condensed English guide. The French [README.md](README.md) is the complete reference, and the detailed documentation in [docs/](docs/) is written in French.
+![Home on desktop](docs/screenshots/desktop-fr-home.png)
 
-![Question on desktop](docs/screenshots/desktop-fr-question.png)
+---
 
-## What it is
+## What is Encycla?
 
-Encycla MindMaze is a real-time multiplayer picture quiz. Each question shows a real Wikimedia Commons photo with four answers; after each question the matching Wikipedia article is shown.
+**Encycla MindMaze** is a real-time multiplayer visual quiz. Each question shows a real Wikimedia Commons photo (an animal, a flag, a monument, a planet, a dish…) and four answers. After each question, the matching Wikipedia article is shown: you play, then you learn.
 
-- **3,329 questions** in **23 categories** (including Dogs & Cats, Arab & Islamic monuments, World dishes, Cities, Painters), all generated from Wikipedia, Wikidata and Wikimedia Commons (author, licence and revision permalink for each). No invented content.
-- **French (default), English and Arabic** (right-to-left).
-- **Without TikTok**: solo, private rooms, public matchmaking, on desktop and mobile.
-- **With TikTok Live**: viewers of **any live** answer `A`, `B`, `C` or `D` in the chat; OBS overlay and streamer consoles; or a phone-only live (below).
-- **Automatic voice**: the browser's own speech synthesis reads the question, A/B/C/D, the time left and the correct answer in the question language. On by default on the TikTok overlay and console, off by default for players (header button). No voice for the language on the device: a notice, never another language's voice. OBS setup: [docs/TIKTOK.md](docs/TIKTOK.md#voix-automatique-et-obs-d-115).
-- **Server-authoritative**: scores, timing and lives are computed on the server; the correct answer is never sent before the reveal.
+- **3,329 questions** in **23 categories** (including Dogs & Cats, Arab & Islamic Monuments, World Dishes, Cities, Painters), all generated from Wikipedia, Wikidata and Wikimedia Commons, with author, licence and revision permalink; **no invented content**.
+- **Three languages**: French (default), English and Arabic (right-to-left layout).
+- **Without TikTok**: solo, private room, public matchmaking, on desktop and on mobile.
+- **With TikTok Live**: viewers of **any live** answer `A`, `B`, `C` or `D` in chat — from a PC with OBS, or from a phone only.
+- **The server is authoritative**: score, time, lives and the correct answer are computed on the server. The correct answer is never sent before the reveal.
 
-## Game modes
+The game works **with and without TikTok**. TikTok is off by default (`TIKTOK_ENABLED=false`) and then does not appear anywhere.
 
-|                    | CLASSIC   | SUBJECT   | CONTEST   |
-| ------------------ | --------- | --------- | --------- |
-| Levels × questions | 10 × 20   | 1 × 20    | 1 × 10    |
-| Web players        | 1–8       | 1–8       | exactly 2 |
-| TikTok viewers     | up to 100 | up to 100 | —         |
-| Lives              | 3         | 3         | none      |
+|                | CLASSIC                                    | SUBJECT     | CONTEST     |
+| -------------- | ------------------------------------------ | ----------- | ----------- |
+| Levels         | 10                                         | 1           | 1           |
+| Questions      | 20 per level                               | 20          | 10          |
+| Web players    | 1 to 8                                     | 1 to 8      | exactly 2   |
+| TikTok players | up to 100                                  | up to 100   | not offered |
+| Categories     | all                                        | one, chosen | all         |
+| Lives          | 3 (refilled each level in solo)            | 3           | none        |
+| Difficulty     | progressive (Novice → Adventurer → Wizard) | chosen      | Adventurer  |
 
-- **Solo**, **private room** (6-character code or `/?mode=join&code=…` link, 2–8 players), **public matchmaking** (by mode, category, difficulty and question language; duels start at 2 players).
-- **TikTok**: the streamer console `/?mode=admin` creates a room for any live and gives the **overlay** link (OBS browser source, 1080×1920 or 1920×1080) and the **control** link (start, pause, skip, manual answer, close). `TIKTOK_ADAPTER=fake` gives a simulated chat for rehearsals and tests. Guide: [docs/TIKTOK.md](docs/TIKTOK.md).
+---
 
-| TikTok overlay                                                      | Streamer console                                                  |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| ![Overlay](docs/screenshots/desktop-fr-tiktok-overlay-question.png) | ![Streamer console](docs/screenshots/desktop-fr-tiktok-admin.png) |
+## Documentation table of contents
 
-### TikTok Live from a phone
+Full guides (each mode has its own file). French by default, English alongside.
 
-To run a live **from a phone only**, with no computer and no OBS. The hosted server reads the TikTok chat by username (the existing connector). On the phone you open a game page and share that screen in a TikTok Live (in-app screen share). **Screen-share live may depend on account eligibility**; we do not document TikTok’s exact requirements here.
+| Guide                                                           | Français                                                   | English                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| Player (web, mobile, PWA, solo, room, online, languages, voice) | [docs/fr/joueur.md](docs/fr/joueur.md)                     | [docs/en/player.md](docs/en/player.md)                     |
+| TikTok Live from a PC, with OBS                                 | [docs/fr/tiktok-obs.md](docs/fr/tiktok-obs.md)             | [docs/en/tiktok-obs.md](docs/en/tiktok-obs.md)             |
+| TikTok Live from a phone                                        | [docs/fr/tiktok-telephone.md](docs/fr/tiktok-telephone.md) | [docs/en/tiktok-phone.md](docs/en/tiktok-phone.md)         |
+| Streamer console and control console                            | [docs/fr/console-streamer.md](docs/fr/console-streamer.md) | [docs/en/streamer-console.md](docs/en/streamer-console.md) |
+| Self-hosting and deployment                                     | [docs/fr/hebergement.md](docs/fr/hebergement.md)           | [docs/en/hosting.md](docs/en/hosting.md)                   |
+| Configuration (environment variables)                           | [docs/fr/configuration.md](docs/fr/configuration.md)       | [docs/en/configuration.md](docs/en/configuration.md)       |
+| Developer guide                                                 | [docs/fr/developpeur.md](docs/fr/developpeur.md)           | [docs/en/developer.md](docs/en/developer.md)               |
+| Editorial pipeline (questions)                                  | [docs/fr/contenu.md](docs/fr/contenu.md)                   | [docs/en/content.md](docs/en/content.md)                   |
+| Troubleshooting and FAQ                                         | [docs/fr/depannage.md](docs/fr/depannage.md)               | [docs/en/troubleshooting.md](docs/en/troubleshooting.md)   |
+| Security                                                        | [docs/fr/securite.md](docs/fr/securite.md)                 | [docs/en/security.md](docs/en/security.md)                 |
+| Contributing                                                    | [CONTRIBUTING.md](CONTRIBUTING.md)                         | [CONTRIBUTING.en.md](CONTRIBUTING.en.md)                   |
+| Changelog                                                       | [CHANGELOG.md](CHANGELOG.md)                               | [CHANGELOG.en.md](CHANGELOG.en.md)                         |
+| `docs/` index                                                   | [docs/README.md](docs/README.md)                           | [docs/README.en.md](docs/README.en.md)                     |
 
-1. On the phone, open the browser (Safari, Chrome…) and go to `https://<your-domain>/?mode=mobile-live`. Keep the phone in **portrait**.
-2. Paste the `ADMIN_TOKEN` and **Unlock**. The token stays in the page and is never saved.
-3. Enter the **`@` of the live** the server should follow (usually yours), choose CLASSIC or SUBJECT (category, difficulty), the question language and the time per question, then **Connect the live**.
-4. Open the TikTok app, start a live with **screen sharing** if your account allows it, and share the browser screen where Encycla is open. Switch back to the Encycla page so viewers see the game.
-5. **Start** the match. Viewers comment `A`, `B`, `C` or `D` as usual. The screen shows the image, the four answers, the timer, the leaderboard and the latest answers.
-6. The large controls at the bottom (pause, next question, voice on/off, close) can be **hidden** so the live mostly shows the game; **Show controls** brings them back.
-7. The page keeps the screen awake while it stays in the foreground, and respects notches (`safe-area`). Automatic voice (the browser’s speech synthesis) is on by default; turn it off or adjust it in the panel. If the phone has no voice for the question language, nothing is read in another language.
+Technical references: [specification](docs/SPECIFICATION.md), [protocol](docs/PROTOCOL.md), [data model](docs/DATA-MODEL.md), [TikTok](docs/TIKTOK.md), [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [UI/UX](docs/UI-UX.md), [ADR](docs/ADR.md), [125 decisions](docs/DECISIONS.md), [licences](docs/LICENSES.md).
 
-| Phone lobby                                                           | Question, controls hidden                                                   |
-| --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| ![Phone live lobby](docs/screenshots/mobile-fr-tiktok-live-lobby.png) | ![Phone live question](docs/screenshots/mobile-fr-tiktok-live-question.png) |
+---
 
-![Phone live in Arabic, right to left](docs/screenshots/mobile-ar-tiktok-live-question.png)
+## Quick start
 
-The desktop modes remain available: streamer console `/?mode=admin`, OBS overlay, control console. The web game without TikTok is unchanged.
+### Play
 
-**Limits**: the browser must stay visible for screen sharing and the wake lock to work; only one TikTok room at a time; the TikTok connector is the same as in desktop mode (unofficial, optional, see [docs/TIKTOK.md](docs/TIKTOK.md)).
+Open the server address, choose the language, enter a display name (no account). Then **Solo CLASSIC** / **Solo SUBJECT**, **Create a private room**, **Join with a code**, or **Play online**.
 
-## Player guide
+Guide: [docs/en/player.md](docs/en/player.md).
 
-Pick a language (top right), type a nickname (no account), choose solo / private room / play online, then answer by clicking, tapping, or with `A`–`D` / `1`–`4`. `M` mutes, `Esc` leaves. After each question: the answer, your points and the article. The global leaderboard ranks multiplayer and TikTok games (solo is not ranked).
+### Run a TikTok Live from a PC
 
-## Hosting
+1. `TIKTOK_ENABLED=true` and an `ADMIN_TOKEN` (see [configuration](docs/en/configuration.md)).
+2. Open `/?mode=admin`, unlock, create the room for the live `@`.
+3. Paste the overlay link into an OBS Browser source (1080×1920 or 1920×1080).
+4. Drive the match from the control console (`/?mode=control…`). Viewers comment `A`–`D`.
+
+Guide: [docs/en/tiktok-obs.md](docs/en/tiktok-obs.md).
+
+### Run a TikTok Live from a phone
+
+Open `/?mode=mobile-live` in the phone’s browser, unlock with the `ADMIN_TOKEN`, connect the live `@`, then share that screen in a TikTok live (if the account allows it).
+
+Guide: [docs/en/tiktok-phone.md](docs/en/tiktok-phone.md).
+
+### Host
 
 ```bash
 git clone https://github.com/polbotweb/encycla.git && cd encycla
-cp .env.example .env    # NODE_ENV=production, PUBLIC_ORIGIN=https://<domain>, ADMIN_TOKEN=$(openssl rand -hex 32), DOMAIN, TRUST_PROXY=true
-docker compose --profile proxy up -d --build   # app + Caddy (automatic HTTPS)
-curl -s https://<domain>/readyz     # 200 when ready (questions loaded, database answering)
+cp .env.example .env
+# NODE_ENV=production, PUBLIC_ORIGIN=https://<domain>, ADMIN_TOKEN, DOMAIN, TRUST_PROXY=true
+docker compose --profile proxy up -d --build
 ```
 
-Operations: `GET /healthz` (liveness), `GET /readyz` (readiness, 503 while shutting down), Prometheus `GET /metrics` with `Authorization: Bearer $ADMIN_TOKEN`, JSON logs with `X-Request-Id`, automatic verified SQLite backups (`pnpm db:backup`, `pnpm db:restore latest --yes`). The game builds and runs without the optional TikTok package (`pnpm check:no-tiktok`).
+Guide: [docs/en/hosting.md](docs/en/hosting.md). Variables: [docs/en/configuration.md](docs/en/configuration.md).
 
-Single instance only (rooms are in memory), a persistent volume for SQLite, WebSockets enabled. The server refuses to start in production with a missing/weak `ADMIN_TOKEN`, a non-https `PUBLIC_ORIGIN` or `RATE_LIMIT=off`. All variables: README §8 and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). TikTok (optional, unofficial AGPL connector): `TIKTOK_ENABLED=true`, a dedicated account cookie, image built with `WITH_TIKTOK=true`.
-
-## Developers
+### Develop
 
 ```bash
 pnpm install --frozen-lockfile && cp .env.example .env
-pnpm dev                 # client :5173 + server :3000
-pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build
-pnpm test:e2e            # Playwright: desktop, Pixel 7, iPhone 14, TikTok (simulated chat)
-pnpm docs:screenshots    # regenerate docs/screenshots from the built app
+pnpm run dev            # client http://localhost:5173 + server http://localhost:3000
 ```
 
-Stack: TypeScript strict, Express 5, Socket.io, React 19, Zustand, Tailwind, SQLite, Vitest, Playwright. Architecture, socket protocol, data model, adding a language or category: README §11–12, [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/DATA-MODEL.md](docs/DATA-MODEL.md).
+Prerequisites: Node.js 22, pnpm 10.28 (`corepack enable`). Guide: [docs/en/developer.md](docs/en/developer.md). Contributing: [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
 
-## Content editors
+### Add questions
 
-Only French Wikipedia article **titles** are chosen by hand (`scripts/wikimedia/seeds/`). `pnpm data:wikipedia` fetches everything else (answer, article, image, author, licence, translations), `data/sources/report.json` lists what was rejected, `pnpm data:validate` checks the bank. Translations use the real name in the language, else the scientific name, else the original name, else the question is not offered in that language — never a French fallback.
+Only French Wikipedia article **titles** are chosen (`scripts/wikimedia/seeds/`). Everything else comes from Wikipedia, Wikidata and Commons: `pnpm data:wikipedia`, then `pnpm data:validate`.
 
-## Licences
+Guide: [docs/en/content.md](docs/en/content.md).
 
-Code: [MIT](LICENSE). Texts: Wikipedia, CC BY-SA 4.0; Wikidata labels CC0. Images: Wikimedia Commons, per-file free licences, credited ([CREDITS.md](CREDITS.md)). Fonts: SIL OFL. Optional TikTok connector: AGPL-3.0-only, not in the default image. Details: [docs/LICENSES.md](docs/LICENSES.md).
+---
+
+## Screenshots
+
+| Home                                          | Question                                              | Article                                             | Results                                                       |
+| --------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------- |
+| ![Home](docs/screenshots/desktop-fr-home.png) | ![Question](docs/screenshots/desktop-fr-question.png) | ![Article](docs/screenshots/desktop-fr-article.png) | ![Duel results](docs/screenshots/desktop-fr-duel-results.png) |
+
+| OBS overlay                                                         | Control console                                            | Phone live                                                         |
+| ------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
+| ![Overlay](docs/screenshots/desktop-fr-tiktok-overlay-question.png) | ![Console](docs/screenshots/desktop-fr-tiktok-control.png) | ![Phone live](docs/screenshots/mobile-fr-tiktok-live-question.png) |
+
+| Arabic (RTL)                                         | Mobile                                                          |
+| ---------------------------------------------------- | --------------------------------------------------------------- |
+| ![Arabic home](docs/screenshots/desktop-ar-home.png) | ![Question on a phone](docs/screenshots/mobile-fr-question.png) |
+
+Screenshots are taken from the built app (`pnpm docs:screenshots`). The headless browser often has no voices: the console may then show “This browser has no speech-synthesis voices”.
+
+---
+
+## Quality
+
+Strict TypeScript, 521 Vitest tests, 64 Playwright tests (desktop, Pixel 7, iPhone 14, simulated TikTok, phone live, voice), build and startup checked without the TikTok package (`pnpm check:no-tiktok`), load test, `pnpm audit --prod`, full CI. Both modes (with and without TikTok) are checked on every commit.
+
+Assumed v1 limits: a single instance, rooms mainly in memory (web rooms less than 10 minutes old may be restored after a restart, D-117; not TikTok rooms), in-memory rate limiting, unofficial TikTok connector.
+
+---
+
+## Licences and credits
+
+- **Code**: [MIT](LICENSE), © 2026 Ishaq74 and the Encycla contributors.
+- **Questions and articles**: Wikipedia (fr, en, ar) under **CC BY-SA 4.0**, Wikidata labels under CC0; revision permalink per question and language ([CREDITS.md](CREDITS.md)).
+- **Images**: Wikimedia Commons, per-file licence (CC0, public domain, CC BY, CC BY-SA), credit shown under each image and listed in `CREDITS.md`.
+- **Encycla mark**: original logo and icons generated by `pnpm brand`.
+- **Fonts**: Merriweather, Inter, Noto Sans Arabic, Noto Naskh Arabic (SIL Open Font License).
+- **TikTok connector** (optional): `tiktok-live-connector`, **AGPL-3.0-only**, not in the default image.
+- **Sounds**: synthesised in WebAudio, no audio files.
+
+Details: [docs/LICENSES.md](docs/LICENSES.md). Log: [CHANGELOG.en.md](CHANGELOG.en.md).

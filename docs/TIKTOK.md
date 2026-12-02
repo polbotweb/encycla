@@ -2,6 +2,8 @@
 
 Ce document décrit ce qui est **implémenté** pour le mode TikTok et ce qui reste à valider avec un vrai live. Les règles de jeu sont dans [SPECIFICATION.md](SPECIFICATION.md) §14 et le contrat dans [PROTOCOL.md](PROTOCOL.md) §3.11 et §6.5.
 
+Guides pas à pas : [Live depuis un PC avec OBS](fr/tiktok-obs.md), [Live depuis un téléphone](fr/tiktok-telephone.md), [Console streamer](fr/console-streamer.md). En anglais : [tiktok-obs](en/tiktok-obs.md), [tiktok-phone](en/tiktok-phone.md), [streamer-console](en/streamer-console.md).
+
 ## Ce qui est en place
 
 | Brique | Fichier | Rôle |
@@ -35,9 +37,12 @@ Comportement :
 
 ## Live depuis un téléphone (D-125)
 
-Pour un live **sans ordinateur ni OBS** : ouvrir `https://<domaine>/?mode=mobile-live` dans le navigateur du téléphone, déverrouiller avec `ADMIN_TOKEN`, connecter le `@` du live, puis partager cet écran dans un live TikTok (partage d'écran dans l'application, si le compte le permet). Une seule page affiche le jeu et les commandes tactiles (masquables). Pas à pas : README §5.7. Les modes OBS et console restent disponibles.
+Pour un live **sans ordinateur ni OBS** : ouvrir `https://<domaine>/?mode=mobile-live` dans le navigateur du téléphone, déverrouiller avec `ADMIN_TOKEN`, connecter le `@` du live, puis partager cet écran dans un live TikTok (partage d'écran dans l'application, si le compte le permet). Une seule page affiche le jeu et les commandes tactiles (masquables). Pas à pas : [docs/fr/tiktok-telephone.md](fr/tiktok-telephone.md) ([English](en/tiktok-phone.md)). Les modes OBS et console restent disponibles.
 
 ## Guide streamer (pas à pas)
+
+Le déroulé illustré, la voix dans OBS et la référence des écrans sont dans [tiktok-obs.md](fr/tiktok-obs.md) et [console-streamer.md](fr/console-streamer.md) ([English](en/tiktok-obs.md), [streamer-console](en/streamer-console.md)). Résumé :
+
 
 1. Ouvrir `https://<domaine>/?mode=admin`, coller `ADMIN_TOKEN`, **Déverrouiller**. Le jeton reste dans la page (jamais stocké).
 2. Vérifier l'état : `EN DIRECT` (chat connecté) ou `CHAT HORS LIGNE`, et le live suivi.
