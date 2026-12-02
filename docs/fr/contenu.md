@@ -52,6 +52,6 @@ Les anciennes identités `Dogs` et `Cats` sont encore acceptées et converties v
 - Licences d’images acceptées : CC0, domaine public, CC BY, CC BY-SA ; le reste est écarté automatiquement.
 - Distracteurs : de vrais sujets du même type, de préférence du même groupe, jamais la même entité. Un sujet du même genre taxonomique (P171) n’est proposé qu’en dernier recours, et au plus un (D-120). Deux images trop proches (dHash) ne sont jamais proposées ensemble.
 - Traductions : nom réel dans la langue, sinon nom scientifique, sinon nom d’origine, sinon pas de question dans cette langue.
-- Aucun sujet inventé, aucune question rédigée à la main, aucun recours à `GEMINI_API_KEY` (présent dans `.env.example` pour d’anciens scripts, **inutilisé** par `pnpm data:wikipedia`).
+- Aucun sujet inventé, aucune question rédigée à la main.
 
 Détails : [DATA-MODEL.md](../DATA-MODEL.md), [LICENSES.md](../LICENSES.md), [DECISIONS.md](../DECISIONS.md) (D-80 à D-124).

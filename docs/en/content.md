@@ -52,6 +52,6 @@ Legacy identifiers `Dogs` and `Cats` are still accepted and mapped to `Dogs & Ca
 - Accepted image licences: CC0, public domain, CC BY, CC BY-SA; anything else is dropped automatically.
 - Distractors: real subjects of the same kind, preferably from the same group, never the same entity. A subject of the same taxonomic genus (P171) is only used as a last resort, and at most one (D-120). Two near-duplicate images (dHash) are never offered together.
 - Translations: the real name in that language, otherwise the scientific name, otherwise the original name, otherwise no question in that language.
-- No invented subjects, no hand-written questions, no use of `GEMINI_API_KEY` (present in `.env.example` for older scripts, **unused** by `pnpm data:wikipedia`).
+- No invented subjects, no hand-written questions.
 
 Details: [DATA-MODEL.md](../DATA-MODEL.md), [LICENSES.md](../LICENSES.md), [DECISIONS.md](../DECISIONS.md) (D-80 to D-124).

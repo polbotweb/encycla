@@ -27,7 +27,6 @@ Copy [`.env.example`](../../.env.example) to `.env` (never committed). The serve
 | `TIKTOK_SIGN_API_KEY` | — | Optional Euler Stream key (signature-service quotas). **Secret.** |
 | `DOMAIN` | — | Domain served by Caddy (`docker compose --profile proxy`). |
 | `STATIC_DIR` | `dist/client` | Directory of the already-built client files. Rarely needed. Not listed in `.env.example`. |
-| `GEMINI_API_KEY` | — | Present in `.env.example` for older offline scripts. The current generator (`pnpm data:wikipedia`) **does not use it**. Do not mount it in the game container. |
 
 Docker **build** variable (not a Node process variable): `WITH_TIKTOK=true` includes the AGPL connector in the image (absent by default).
 

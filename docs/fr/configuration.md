@@ -27,7 +27,6 @@ Copier [`.env.example`](../../.env.example) en `.env` (jamais commité). Le serv
 | `TIKTOK_SIGN_API_KEY` | — | Clé Euler Stream facultative (quotas du service de signature). **Secret.** |
 | `DOMAIN` | — | Domaine servi par Caddy (`docker compose --profile proxy`). |
 | `STATIC_DIR` | `dist/client` | Répertoire des fichiers du client déjà construits. Rarement nécessaire. Non listé dans `.env.example`. |
-| `GEMINI_API_KEY` | — | Présente dans `.env.example` pour d’anciens scripts hors ligne. Le générateur actuel (`pnpm data:wikipedia`) **ne l’utilise pas**. Ne pas la monter dans le conteneur de jeu. |
 
 Variable de **build** Docker (pas une variable du processus Node) : `WITH_TIKTOK=true` inclut le connecteur AGPL dans l’image (absent par défaut).
 
